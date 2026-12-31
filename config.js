@@ -39,14 +39,14 @@ window.SITE_CONFIG = {
     // Store pin priority: specific categories, additional filters, subcategories, gameStores, then defaultColor.
     // Give each primary category a unique color by changing its entry below; keys must match filter fields.
     pins: {
-        defaultColor: '#3388ff',
+        defaultColor: '#82bed5',
         categories: {
-            arcade: '#d97706',
-            escaperoom: '#16a34a',
-            '3rdspace': '#0f766e',
-            bookstore: '#a855f7',
-            comics: '#e11d48',
-            toysAndCollectables: '#475569'
+            arcade: '#ffab48',
+            escaperoom: '#82bed5',
+            '3rdspace': '#003d69',
+            bookstore: '#82bed5',
+            comics: '#ffab48',
+            toysAndCollectables: '#040707'
         },
         additional: {
             // Optional Food Options pin/button colors, keyed by CSV field.

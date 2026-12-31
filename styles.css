@@ -1,32 +1,32 @@
 
 :root {
-	/* Sidebar and interface colors */
-	--sidebar-background-color: #1a1a1a;
-	--sidebar-text-color: #fff;
-	--sidebar-accent-color: #ffdd57;
-	--website-link-color: #ffdd57;
-	--sidebar-toggle-background-color: #242424;
-	--sidebar-toggle-hover-color: #333;
-	--sidebar-border-color: #333;
-	--sidebar-shadow-color: rgba(0, 0, 0, 0.3);
-	--filter-nested-border-color: #444;
-	--store-pin-hover-color: rgba(255, 255, 255, 0.1);
-	--store-pin-shadow-color: rgba(0, 0, 0, 0.45);
-	--store-pin-center-color: #fff;
-	--store-pin-outline-color: #fff;
+	/* 10K Lakes Gaming palette */
+	--sidebar-background-color: #003d69;
+	--sidebar-text-color: #ffffff;
+	--sidebar-accent-color: #82bed5;
+	--website-link-color: #82bed5;
+	--sidebar-toggle-background-color: #040707;
+	--sidebar-toggle-hover-color: #0d4d78;
+	--sidebar-border-color: rgba(130, 190, 213, 0.32);
+	--sidebar-shadow-color: rgba(4, 7, 7, 0.38);
+	--filter-nested-border-color: rgba(130, 190, 213, 0.38);
+	--store-pin-hover-color: rgba(130, 190, 213, 0.16);
+	--store-pin-shadow-color: rgba(4, 7, 7, 0.55);
+	--store-pin-center-color: #ffffff;
+	--store-pin-outline-color: #040707;
 	--transparent-color: transparent;
-	--directions-button-background-color: #ffdd57;
-	--directions-button-text-color: #1a1a1a;
+	--directions-button-background-color: #ffab48;
+	--directions-button-text-color: #040707;
 
 	/* Store tag colors: change a value here to customize a tag's colored box.
 	   Use the lowercase CSV field name in the variable, for example:
 	   --store-tag-color-tcg: #26734d;
 	   Add variables for other CSV tag fields as needed. Unset tags use the default color. */
-	--store-tag-color-default: #53636b;
-	--store-tag-color-tcg: #26734d;
-	--store-tag-color-ttrpg: #316a9b;
-	--store-tag-color-playspace: #a45b25;
-	--store-tag-text-color: #fff;
+	--store-tag-color-default: #82bed5;
+	--store-tag-color-tcg: #82bed5;
+	--store-tag-color-ttrpg: #82bed5;
+	--store-tag-color-playspace: #ffab48;
+	--store-tag-text-color: #040707;
 }
 
 /* Layout and behavior styles: adjust sizing and spacing below; color values are set above. */
@@ -104,8 +104,13 @@ h2 { margin-top: 0; color: var(--sidebar-accent-color); font-size: 1.5rem; }
 
 .sidebar-divider { width: 100%; border-color: var(--sidebar-border-color); }
 /*Map*/
-#map { flex-grow: 1; min-width: 0; height: 100%; }
+#map { flex-grow: 1; min-width: 0; height: 100%; background: #82bed5; }
 .store-pin-icon { background: var(--transparent-color); border: 0; }
+.leaflet-control-zoom a,
+.leaflet-control-attribution { border-color: var(--sidebar-border-color) !important; }
+.leaflet-control-zoom a { color: #003d69 !important; }
+.leaflet-control-zoom a:hover { background: #82bed5 !important; color: #040707 !important; }
+.leaflet-control-attribution { color: #003d69; }
 .store-pin-icon svg { display: block; width: 25px; height: 41px; filter: drop-shadow(0 1px 2px var(--store-pin-shadow-color)); }
 
 /*Popup*/
