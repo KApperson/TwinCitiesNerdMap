@@ -105,6 +105,9 @@ h2 { margin-top: 0; color: var(--sidebar-accent-color); font-size: 1.5rem; }
 .sidebar-divider { width: 100%; border-color: var(--sidebar-border-color); }
 /*Map*/
 #map { flex-grow: 1; min-width: 0; height: 100%; background: #82bed5; }
+#map .leaflet-tile-pane {
+	filter: saturate(0.72) contrast(0.94) brightness(1.04);
+}
 .store-pin-icon { background: var(--transparent-color); border: 0; }
 .leaflet-control-zoom a,
 .leaflet-control-attribution { border-color: var(--sidebar-border-color) !important; }
