@@ -326,6 +326,8 @@ function renderInformation() {
 function initializeSidebar() {
     const ui = SITE_CONFIG.ui;
     const cssVariables = {
+        '--sidebar-width': `${ui.sidebarWidth}px`,
+        '--sidebar-info-width': `${ui.infoWidth}px`,
         '--sidebar-background-color': ui.sidebarBackground,
         '--sidebar-text-color': ui.sidebarText,
         '--sidebar-accent-color': ui.sidebarAccent,
@@ -362,6 +364,7 @@ function initializeSidebar() {
     const infoCloseButton = document.getElementById('info-close');
 
     const closeInformation = () => {
+        document.body.classList.remove('info-view-open');
         infoView.hidden = true;
         sidebarMain.hidden = false;
         infoOpenButton.setAttribute('aria-expanded', 'false');
@@ -369,6 +372,7 @@ function initializeSidebar() {
     };
 
     infoOpenButton.addEventListener('click', () => {
+        document.body.classList.add('info-view-open');
         sidebarMain.hidden = true;
         infoView.hidden = false;
         infoOpenButton.setAttribute('aria-expanded', 'true');

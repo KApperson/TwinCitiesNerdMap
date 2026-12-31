@@ -17,6 +17,8 @@ window.SITE_CONFIG = (() => {
 
     // Interface colors. Most UI color changes can be made here without editing styles.css.
     ui: {
+        sidebarWidth: 300,
+        infoWidth: 380,
         sidebarBackground: palette.darkBlue,
         sidebarText: palette.white,
         sidebarAccent: palette.primaryBlue,
