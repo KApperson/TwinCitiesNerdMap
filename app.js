@@ -1,3 +1,10 @@
+// ========== CUSTOMIZATION BOUNDARY ==========
+// Normal branding, city, filter, icon, pin, and tag changes belong in config.js.
+// Store records belong in stores.csv.
+// Sidebar text belongs in information.js.
+// Changes below implement shared runtime behavior and normally do not need editing.
+// ============================================
+
 // App entry point. index.html loads config.js, information.js, Leaflet, and Papa Parse first.
 // Startup is handled at the bottom by initializeApp().
 
@@ -27,7 +34,9 @@ const filterIcons = {
 };
 
 function formatTagLabel(field) {
-    return SITE_CONFIG.tags.labels[field.toLowerCase()] || field
+    const configuredLabel = Object.entries(SITE_CONFIG.tags.labels)
+        .find(([key]) => key.toLowerCase() === field.toLowerCase())?.[1];
+    return configuredLabel || field
         .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
         .replace(/[_-]+/g, ' ')
         .replace(/\b\w/g, character => character.toUpperCase());
@@ -37,9 +46,37 @@ function compareLabels(first, second) {
     return first.localeCompare(second, undefined, { sensitivity: 'base' });
 }
 
+function getStoreTagColor(field) {
+    const pinColors = SITE_CONFIG.pins;
+    const normalizedField = Object.keys(pinColors.categories)
+        .find(key => key.toLowerCase() === field.toLowerCase());
+    if (normalizedField) return pinColors.categories[normalizedField];
+
+    const normalizedAdditional = Object.keys(pinColors.additional)
+        .find(key => key.toLowerCase() === field.toLowerCase());
+    if (normalizedAdditional) return pinColors.additional[normalizedAdditional];
+
+    const normalizedSubcategory = Object.keys(pinColors.subcategories)
+        .find(key => key.toLowerCase() === field.toLowerCase());
+    if (normalizedSubcategory) return pinColors.subcategories[normalizedSubcategory];
+
+    return pinColors.defaultColor;
+}
+
+function getTagTextColor(backgroundColor) {
+    const hex = String(backgroundColor).replace('#', '');
+    if (!/^[0-9a-f]{6}$/i.test(hex)) return SITE_CONFIG.palette.black;
+
+    const red = parseInt(hex.slice(0, 2), 16);
+    const green = parseInt(hex.slice(2, 4), 16);
+    const blue = parseInt(hex.slice(4, 6), 16);
+    const luminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255;
+    return luminance > 0.62 ? SITE_CONFIG.palette.black : SITE_CONFIG.palette.white;
+}
+
 function getTagColorStyle(field) {
-    const colorKey = field.toLowerCase().replace(/[^a-z0-9_-]/g, '-');
-    return ` style="background-color: var(--store-tag-color-${colorKey}, var(--store-tag-color-default))"`;
+    const backgroundColor = getStoreTagColor(field);
+    return ` style="background-color: ${escapeHtml(backgroundColor)}; color: ${getTagTextColor(backgroundColor)}"`;
 }
 
 function hasStoreTag(store, field) {
@@ -49,6 +86,36 @@ function hasStoreTag(store, field) {
 function getStorePinColor(store) {
     const pinColors = SITE_CONFIG.pins;
     const isConfiguredColor = color => typeof color === 'string' && color.trim() !== '';
+
+    const selectedCategory = SITE_CONFIG.filters.categories.find(category =>
+        hasStoreTag(store, category.field) &&
+        document.querySelector(`#category-filters [data-category-field="${CSS.escape(category.field)}"]`)?.getAttribute('aria-pressed') === 'true'
+    );
+    if (selectedCategory) return pinColors.selectedColor;
+
+    const selectedAdditional = SITE_CONFIG.filters.additional.fields.find(filter =>
+        hasStoreTag(store, filter.field) &&
+        document.querySelector(`#additional-filters [data-additional-field="${CSS.escape(filter.field)}"]`)?.getAttribute('aria-pressed') === 'true'
+    );
+    if (selectedAdditional) return pinColors.selectedColor;
+
+    if (document.getElementById('filter-game-stores')?.getAttribute('aria-pressed') === 'true') {
+        const recognizedFields = [
+            ...SITE_CONFIG.filters.categories.map(category => category.field),
+            ...SITE_CONFIG.filters.additional.fields.map(filter => filter.field),
+            ...SITE_CONFIG.filters.gameStores.fields
+        ];
+        const isGameStore = !recognizedFields.some(field => hasStoreTag(store, field)) ||
+            SITE_CONFIG.filters.gameStores.fields.some(field => hasStoreTag(store, field));
+        const selectedFeature = storeFeatureFields.some(field =>
+            hasStoreTag(store, field) &&
+            document.querySelector(`#feature-filters [data-store-field="${CSS.escape(field)}"]`)?.getAttribute('aria-pressed') === 'true'
+        );
+        if (isGameStore && (selectedFeature || !document.querySelectorAll('#feature-filters [aria-pressed="true"]').length)) {
+            return pinColors.selectedColor;
+        }
+    }
+
     const configuredCategory = SITE_CONFIG.filters.categories
         .find(category => hasStoreTag(store, category.field) && isConfiguredColor(pinColors.categories[category.field]));
 
@@ -63,8 +130,24 @@ function getStorePinColor(store) {
         .find(field => hasStoreTag(store, field) && isConfiguredColor(pinColors.subcategories[field]));
 
     if (configuredSubcategory) return pinColors.subcategories[configuredSubcategory];
-    if (isConfiguredColor(pinColors.categories.gameStores)) return pinColors.categories.gameStores;
+    if (isConfiguredColor(pinColors.gameStores)) return pinColors.gameStores;
     return pinColors.defaultColor;
+}
+
+function getConfiguredFilterIcon(field) {
+    const iconKey = String(field).toLowerCase();
+    const iconGroups = [
+        SITE_CONFIG.filterIcons.primaryCategories,
+        SITE_CONFIG.filterIcons.foodOptions,
+        SITE_CONFIG.filterIcons.gameStores,
+        SITE_CONFIG.filterIcons.subcategories
+    ];
+
+    for (const group of iconGroups) {
+        const match = Object.entries(group || {}).find(([key]) => key.toLowerCase() === iconKey);
+        if (match?.[1]) return match[1];
+    }
+    return SITE_CONFIG.filterIcons.default;
 }
 
 function getFilterPinColor(field, group) {
@@ -72,9 +155,9 @@ function getFilterPinColor(field, group) {
     if (group === 'category' && pinColors.categories[field]) return pinColors.categories[field];
     if (group === 'additional' && pinColors.additional[field]) return pinColors.additional[field];
     if (group === 'subcategory') {
-        return pinColors.subcategories[field] || pinColors.categories.gameStores || pinColors.defaultColor;
+        return pinColors.subcategories[field] || pinColors.gameStores || pinColors.defaultColor;
     }
-    if (group === 'gameStores') return pinColors.categories.gameStores || pinColors.defaultColor;
+    if (group === 'gameStores') return pinColors.gameStores || pinColors.defaultColor;
     return pinColors.defaultColor;
 }
 
@@ -117,7 +200,7 @@ function createFilterButton({ id, field, label, icon = field, pinColor, disabled
     const iconElement = document.createElement('span');
     iconElement.className = 'filter-tile-icon';
     const iconKey = icon.toLowerCase();
-    const iconPath = SITE_CONFIG.filterIcons.byField[iconKey] || SITE_CONFIG.filterIcons.default;
+    const iconPath = getConfiguredFilterIcon(iconKey);
     if (iconPath) {
         const image = document.createElement('img');
         image.src = iconPath;
@@ -241,6 +324,33 @@ function renderInformation() {
 
 // Initialize the sidebar controls and Info view.
 function initializeSidebar() {
+    const ui = SITE_CONFIG.ui;
+    const cssVariables = {
+        '--sidebar-background-color': ui.sidebarBackground,
+        '--sidebar-text-color': ui.sidebarText,
+        '--sidebar-accent-color': ui.sidebarAccent,
+        '--website-link-color': ui.websiteLink,
+        '--sidebar-toggle-background-color': ui.sidebarToggleBackground,
+        '--sidebar-toggle-hover-color': ui.sidebarToggleHover,
+        '--sidebar-border-color': ui.sidebarBorder,
+        '--sidebar-shadow-color': ui.sidebarShadow,
+        '--filter-nested-border-color': ui.filterNestedBorder,
+        '--store-pin-hover-color': ui.storePinHover,
+        '--store-pin-shadow-color': ui.storePinShadow,
+        '--store-pin-center-color': ui.storePinCenter,
+        '--store-pin-outline-color': ui.storePinOutline,
+        '--selected-filter-background-color': ui.selectedFilter,
+        '--selected-filter-text-color': ui.selectedFilterText,
+        '--directions-button-background-color': ui.directionsButtonBackground,
+        '--directions-button-text-color': ui.directionsButtonText,
+        '--store-tag-text-color': ui.storeTagText,
+        '--map-background-color': ui.mapBackground,
+        '--leaflet-zoom-text-color': ui.zoomControlText,
+        '--leaflet-zoom-hover-background': ui.zoomControlHoverBackground,
+        '--leaflet-zoom-hover-text': ui.zoomControlHoverText,
+        '--leaflet-attribution-text': ui.attributionText
+    };
+    Object.entries(cssVariables).forEach(([name, value]) => document.documentElement.style.setProperty(name, value));
     document.getElementById('store-filter-title').textContent = SITE_CONFIG.page.title;
     document.getElementById('info-open-icon').src = SITE_CONFIG.page.infoIcon;
     renderFilterControls();
@@ -276,8 +386,9 @@ function initializeMap() {
         [SITE_CONFIG.map.center.latitude, SITE_CONFIG.map.center.longitude],
         SITE_CONFIG.map.zoom
     );
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors'
+    L.tileLayer(SITE_CONFIG.map.tileUrl, {
+        attribution: SITE_CONFIG.map.tileAttribution,
+        maxZoom: SITE_CONFIG.map.tileMaxZoom
     }).addTo(map);
 
     const markerLayer = L.layerGroup().addTo(map);

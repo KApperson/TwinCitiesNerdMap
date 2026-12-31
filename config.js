@@ -1,66 +1,142 @@
-// Site-wide settings live here so the map, filters, and tag labels can be reused or changed centrally.
-window.SITE_CONFIG = {
-    // Browser tab settings: title is displayed in the tab; favicon is a project-relative asset path.
+// ========== CONFIGURATION ENTRY POINT ==========
+// Change normal city, branding, map, filter, icon, pin, and tag settings here.
+// Keys in filter, icon, and pin sections must match the corresponding CSV column names.
+// =============================================================
+window.SITE_CONFIG = (() => {
+    const palette = {
+        primaryBlue: '#82bed5',
+        darkBlue: '#003d69',
+        orange: '#ffab48',
+        black: '#040707',
+        white: '#ffffff'
+    };
+
+    return {
+    // Palette values are referenced by UI and pin settings below.
+    palette,
+
+    // Interface colors. Most UI color changes can be made here without editing styles.css.
+    ui: {
+        sidebarBackground: palette.darkBlue,
+        sidebarText: palette.white,
+        sidebarAccent: palette.primaryBlue,
+        websiteLink: palette.primaryBlue,
+        sidebarToggleBackground: palette.black,
+        sidebarToggleHover: '#0d4d78',
+        zoomControlText: palette.darkBlue,
+        zoomControlHoverBackground: palette.primaryBlue,
+        zoomControlHoverText: palette.black,
+        attributionText: palette.darkBlue,
+        sidebarBorder: 'rgba(130, 190, 213, 0.32)',
+        sidebarShadow: 'rgba(4, 7, 7, 0.38)',
+        filterNestedBorder: 'rgba(130, 190, 213, 0.38)',
+        storePinHover: 'rgba(130, 190, 213, 0.16)',
+        storePinShadow: 'rgba(4, 7, 7, 0.55)',
+        storePinCenter: palette.white,
+        storePinOutline: palette.black,
+        selectedFilter: palette.orange,
+        selectedFilterText: palette.black,
+        directionsButtonBackground: palette.orange,
+        directionsButtonText: palette.black,
+        mapBackground: palette.primaryBlue,
+        storeTagText: palette.black
+    },
+    // Browser tab identity.
     page: {
         title: 'Twin Cities Nerd Map',
         favicon: 'favicon.svg',
         infoIcon: 'images/info-circle.svg'
     },
 
-    // Map view: change center coordinates and zoom to choose the initial view.
+    // Initial map center and zoom level.
+    // Tile settings should follow the provider's current usage policy.
     map: {
         center: { latitude: 45.0, longitude: -93.15 },
-        zoom: 9
+        zoom: 9,
+        tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        tileAttribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        tileMaxZoom: 19
     },
 
-    // Optional filter icons: map lowercase filter fields to relative SVG or PNG paths in images/.
-    // SVGs scale automatically; for PNGs use square transparent 64x64 images. Both render at 32x32 CSS pixels.
+    // Filter icons are organized by selector type. Keys must match CSV/filter field names.
+    // SVGs scale automatically. PNGs should be square and transparent; both render at 32x32 CSS pixels.
     filterIcons: {
-        // Set true to render configured image icons in white; set false to preserve their source colors.
+        // Apply white to configured image icons. Set false to preserve the source image colors.
         forceWhite: true,
-        // null keeps the built-in SVG icon unless a field-specific image is configured.
+
+        // Used when no field-specific icon is configured.
+        // Set to null to use the built-in SVG fallback for the field name.
         default: null,
-        byField: {
+
+        // Primary category selectors.
+        primaryCategories: {
             arcade: 'images/joystick-svgrepo-com.svg',
-            gamestores: 'images/controller-svgrepo-com.svg',
+            escaperoom: null,
+            '3rdspace': 'images/people-svgrepo-com.svg',
+            bookstore: null,
+            comics: 'images/speech-bubble-10-svgrepo-com.svg',
+            toysAndCollectables: null
+        },
+
+        // Food-option selectors.
+        foodOptions: {
+            foodinhouse: null,
+            outsidefood: null
+        },
+
+        // The expandable Game Stores selector.
+        gameStores: {
+            gamestores: 'images/controller-svgrepo-com.svg'
+        },
+
+        // Game Store subcategory selectors.
+        subcategories: {
             tcg: 'images/cards-svgrepo-com.svg',
             ttrpg: 'images/dice-25-svgrepo-com.svg',
-            miniatures: 'images/measuring-tape-svgrepo-com.svg',
             boardgames: 'images/meeple-svgrepo-com.svg',
-            playspace: 'images/table-svgrepo-com.svg',
-            '3rdspace': 'images/people-svgrepo-com.svg',
-            comics: 'images/speech-bubble-10-svgrepo-com.svg',
             videogames: 'images/video-game-console-svgrepo-com.svg',
-            used: 'images/recycle-svgrepo-com.svg'
+            miniatures: 'images/measuring-tape-svgrepo-com.svg',
+            playspace: 'images/table-svgrepo-com.svg',
+            used: 'images/recycle-svgrepo-com.svg',
+            snacksAndDrinks: null
         }
     },
 
-    // Pin colors also set the matching filter button backgrounds. Omitted colors fall back to defaultColor.
-    // Store pin priority: specific categories, additional filters, subcategories, gameStores, then defaultColor.
-    // Give each primary category a unique color by changing its entry below; keys must match filter fields.
+    // Pin and matching filter tile colors.
+    // defaultColor is used when a store matches no configured category or subcategory.
+    // selectedColor is used for matching pins while the corresponding selector is active.
+    // Store lookup priority: primary categories, food options, subcategories, Game Stores, then defaultColor.
+    // Keys must match their CSV/filter field names.
     pins: {
-        defaultColor: '#82bed5',
+        defaultColor: palette.primaryBlue,
+        selectedColor: palette.orange,
+        gameStores: palette.primaryBlue,
         categories: {
-            arcade: '#ffab48',
-            escaperoom: '#82bed5',
-            '3rdspace': '#003d69',
-            bookstore: '#82bed5',
-            comics: '#ffab48',
-            toysAndCollectables: '#040707'
+            arcade: palette.primaryBlue,
+            escaperoom: palette.darkBlue,
+            '3rdspace': palette.black,
+            bookstore: palette.white,
+            comics: palette.primaryBlue,
+            toysAndCollectables: palette.darkBlue
         },
         additional: {
-            // Optional Food Options pin/button colors, keyed by CSV field.
-            // foodinhouse: '#d97706',
-            // outsidefood: '#0f766e'
+            foodinhouse: palette.black,
+            outsidefood: palette.primaryBlue
         },
         subcategories: {
-            // Use CSV tag fields here, such as tcg or boardgames.
-            // tcg: '#f97316',
-            // boardgames: '#14b8a6'
+            tcg: palette.primaryBlue,
+            ttrpg: palette.primaryBlue,
+            boardgames: palette.primaryBlue,
+            videogames: palette.primaryBlue,
+            miniatures: palette.primaryBlue,
+            playspace: palette.primaryBlue,
+            used: palette.primaryBlue,
+            snacksAndDrinks: palette.primaryBlue
         }
     },
 
-    // Filter groups: category fields are independent; game-store subfilters match together.
+    // Filter groups shown in the sidebar.
+    // Primary categories are independent selectors. Game Store subfilters narrow the Game Stores group.
     filters: {
         categories: [
             { field: 'arcade', label: 'Arcade' },
@@ -70,6 +146,7 @@ window.SITE_CONFIG = {
             { field: 'comics', label: 'Comic Shop' },
             { field: 'toysAndCollectables', label: 'Toys and Collectables' }
         ],
+        // Food options remain independent from primary categories.
         additional: {
             label: 'Food Options',
             fields: [
@@ -79,20 +156,22 @@ window.SITE_CONFIG = {
         },
         gameStores: {
             label: 'Game Stores',
-            // A store is a Game Store when any of these CSV fields is TRUE.
+            // A store belongs to this group when any field in this array is TRUE.
             fields: ['tcg', 'ttrpg', 'boardgames', 'videogames', 'miniatures', 'playspace'],
             subFilters: {
-                // Use null to include every CSV tag column except category fields; or list field names explicitly.
+                // Set to null to discover subfilters from CSV columns.
+                // Set to an array of field names to use an explicit subfilter allowlist.
                 fields: null
             }
         }
     },
 
-    // Tag labels: keys must match CSV columns. Unlisted columns get a readable label automatically.
+    // Popup tag labels and exclusion rules.
+    // Keys must match CSV columns. Unlisted columns receive a readable label automatically.
     tags: {
-        // CSV fields listed here are display text or metadata, not colored tags.
+        // CSV fields excluded from automatic popup tag rendering.
         excludedFields: ['summary', 'logo'],
-        // Tag box colors are configured with CSS variables at the top of styles.css.
+        // Tag box colors use the matching pin colors from this config.
         labels: {
             tcg: 'TCG',
             ttrpg: 'TTRPG',
@@ -104,9 +183,11 @@ window.SITE_CONFIG = {
             bookstore: 'Bookstore',
             used: 'Used',
             escaperoom: 'Escape Room',
-            thirdspace: '3rd Space',
+            '3rdspace': '3rd Space',
+            snacksAndDrinks: 'Snacks and Drinks',
             foodinhouse: 'Food In-House',
             outsidefood: 'Outside Food'
         }
     }
-};
+    };
+})();
