@@ -108,30 +108,30 @@ window.SITE_CONFIG = (() => {
     // Store lookup priority: primary categories, food options, subcategories, Game Stores, then defaultColor.
     // Keys must match their CSV/filter field names.
     pins: {
-        defaultColor: palette.primaryBlue,
-        selectedColor: palette.orange,
-        gameStores: palette.primaryBlue,
+        defaultColor: '#3388ff',
+        selectedColor: '#ffab48',
+        gameStores: '#316a9b',
         categories: {
-            arcade: palette.primaryBlue,
-            escaperoom: palette.darkBlue,
-            '3rdspace': palette.black,
-            bookstore: palette.white,
-            comics: palette.primaryBlue,
-            toysAndCollectables: palette.darkBlue
+            arcade: '#d97706',
+            escaperoom: '#16a34a',
+            '3rdspace': '#0f766e',
+            bookstore: '#a855f7',
+            comics: '#e11d48',
+            toysAndCollectables: '#475569'
         },
         additional: {
-            foodinhouse: palette.black,
-            outsidefood: palette.primaryBlue
+            foodinhouse: '#d97706',
+            outsidefood: '#0f766e'
         },
         subcategories: {
-            tcg: palette.primaryBlue,
-            ttrpg: palette.primaryBlue,
-            boardgames: palette.primaryBlue,
-            videogames: palette.primaryBlue,
-            miniatures: palette.primaryBlue,
-            playspace: palette.primaryBlue,
-            used: palette.primaryBlue,
-            snacksAndDrinks: palette.primaryBlue
+            tcg: '#316a9b',
+            ttrpg: '#316a9b',
+            boardgames: '#316a9b',
+            videogames: '#316a9b',
+            miniatures: '#316a9b',
+            playspace: '#316a9b',
+            used: '#316a9b',
+            snacksAndDrinks: '#316a9b'
         }
     },
 
