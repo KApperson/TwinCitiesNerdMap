@@ -19,8 +19,7 @@ window.SITE_INFORMATION = {
         },
         {
             title: 'Similar Maps',
-            text: 'Nerdy ',
-            linkText: 'Chicago',
+            text: 'Nerdy Chicago — nerdychicago.com',
             linkUrl: 'https://nerdychicago.com/'
         },
         {

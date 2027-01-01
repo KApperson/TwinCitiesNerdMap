@@ -112,7 +112,7 @@ function getStorePinColor(store) {
             document.querySelector(`#feature-filters [data-store-field="${CSS.escape(field)}"]`)?.getAttribute('aria-pressed') === 'true'
         );
         if (isGameStore && (selectedFeature || !document.querySelectorAll('#feature-filters [aria-pressed="true"]').length)) {
-            return pinColors.selectedColor;
+            return pinColors.gameStores;
         }
     }
 
@@ -317,7 +317,16 @@ function renderInformation() {
             const text = document.createElement('p');
             text.className = 'info-section-text';
 
-            if (section.text) text.append(document.createTextNode(section.text));
+            if (section.text && section.linkUrl && !section.linkText) {
+                const link = document.createElement('a');
+                link.href = getSafeHttpUrl(section.linkUrl);
+                link.textContent = section.text;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                text.appendChild(link);
+            } else if (section.text) {
+                text.append(document.createTextNode(section.text));
+            }
             if (section.linkText) {
                 const link = document.createElement('a');
                 const isExternal = /^https?:\/\//.test(section.linkUrl);
@@ -386,7 +395,8 @@ function initializeSidebar() {
         '--leaflet-zoom-text-color': ui.zoomControlText,
         '--leaflet-zoom-hover-background': ui.zoomControlHoverBackground,
         '--leaflet-zoom-hover-text': ui.zoomControlHoverText,
-        '--leaflet-attribution-text': ui.attributionText
+        '--leaflet-attribution-text': ui.attributionText,
+        '--game-store-button-color': SITE_CONFIG.pins.gameStores
     };
     Object.entries(cssVariables).forEach(([name, value]) => document.documentElement.style.setProperty(name, value));
     document.getElementById('store-filter-title').textContent = SITE_CONFIG.page.title;

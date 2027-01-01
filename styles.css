@@ -32,10 +32,10 @@ body.sidebar-collapsed #sidebar { width: 0; }
 .info-view-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .info-view-header h2 { margin: 0; }
 .info-open-button, .info-close-button { flex: 0 0 auto; padding: 9px 12px; border: 1px solid var(--sidebar-border-color); border-radius: 4px; background: var(--sidebar-toggle-background-color); color: var(--sidebar-text-color); font: inherit; cursor: pointer; }
-.info-open-button { display: grid; width: 44px; height: 44px; padding: 9px; place-items: center; border: 2px solid #ffffff; background: #82bed5; color: #040707; }
+.info-open-button { display: grid; width: 44px; height: 44px; padding: 9px; place-items: center; border: 2px solid #ffffff; background: var(--game-store-button-color); color: #ffffff; }
 .info-open-button img { display: block; width: 24px; height: 24px; object-fit: contain; }
-.info-open-button:hover { background: #6faac1; border-color: #ffffff; }
-.info-close-button:hover { background: var(--sidebar-toggle-hover-color); border-color: var(--sidebar-accent-color); }
+.info-open-button:hover, .info-close-button:hover { filter: brightness(1.12); border-color: #ffffff; }
+.info-close-button { background: var(--game-store-button-color); color: #ffffff; border: 1px solid #ffffff; }
 .info-open-button:focus-visible, .info-close-button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 .info-sections { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 20px; overflow-y: auto; }
 .info-section h3 { margin: 0 0 6px; color: var(--sidebar-accent-color); font-size: 1rem; }
