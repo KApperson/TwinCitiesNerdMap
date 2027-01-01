@@ -12,7 +12,10 @@ window.SITE_INFORMATION = {
         },
         {
             title: 'Who made this?',
-            text: 'Created and maintained by KApperson.'
+            text: 'Created and maintained by KApperson and ',
+            linkText: '10,000 Lakes Gaming',
+            linkUrl: 'https://10klakesgaming.org/',
+            logo: 'images/10k-lakes-gaming-logo.svg'
         },
         {
             title: 'Similar Maps',

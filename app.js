@@ -313,10 +313,28 @@ function renderInformation() {
         heading.textContent = section.title;
         article.appendChild(heading);
 
-        if (section.text) {
+        if (section.text || section.linkText) {
             const text = document.createElement('p');
-            text.textContent = section.text;
+            text.className = 'info-section-text';
+
+            if (section.text) text.append(document.createTextNode(section.text));
+            if (section.linkText) {
+                const link = document.createElement('a');
+                link.href = getSafeHttpUrl(section.linkUrl);
+                link.textContent = section.linkText;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                text.appendChild(link);
+            }
             article.appendChild(text);
+        }
+
+        if (section.logo) {
+            const logo = document.createElement('img');
+            logo.className = 'info-section-logo';
+            logo.src = section.logo;
+            logo.alt = section.linkText ? `${section.linkText} logo` : '';
+            article.appendChild(logo);
         }
         container.appendChild(article);
     });

@@ -41,6 +41,9 @@ body.sidebar-collapsed #sidebar { width: 0; }
 .info-section p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
 #sidebar-toggle { flex: 0 0 32px; height: 100vh; padding: 0; display: grid; place-items: center; box-sizing: border-box; border: 0; border-right: 1px solid var(--sidebar-border-color); background: var(--sidebar-toggle-background-color); color: var(--sidebar-accent-color); cursor: pointer; }
 #sidebar-toggle:hover { background: var(--sidebar-toggle-hover-color); }
+.info-section-text a { color: var(--website-link-color); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.info-section-text a:hover { color: var(--sidebar-accent-color); }
+.info-section-logo { display: block; width: 160px; max-width: 100%; max-height: 72px; margin-top: 12px; object-fit: contain; object-position: left center; }
 #sidebar-toggle:focus-visible { outline: 2px solid var(--sidebar-accent-color); outline-offset: -3px; }
 .toggle-chevron { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(135deg); transition: transform 220ms ease; }
 .sidebar-collapsed #sidebar { flex-basis: 0; padding-left: 0; padding-right: 0; gap: 0; }
