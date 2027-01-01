@@ -470,7 +470,7 @@ function getActiveFilters() {
 }
 
 /**
- * Match selected primary categories and Food Options as alternatives.
+ * Match primary categories as alternatives, but require every selected Food Option.
  * Game Stores includes flagged or unclassified stores; selected feature filters narrow that group.
  */
 function storeMatchesFilters(store, filters) {
@@ -485,9 +485,13 @@ function storeMatchesFilters(store, filters) {
     const isUnclassified = !recognizedFields.some(field => hasStoreTag(store, field));
     const isGameStore = isUnclassified || SITE_CONFIG.filters.gameStores.fields.some(field => hasStoreTag(store, field));
 
-    return filters.categories.some(field => hasStoreTag(store, field)) ||
-        filters.additional.some(field => hasStoreTag(store, field)) ||
-        (filters.gameStores && isGameStore && filters.features.every(field => hasStoreTag(store, field)));
+    const matchesCategories = !filters.categories.length ||
+        filters.categories.some(field => hasStoreTag(store, field));
+    const matchesAdditional = filters.additional.every(field => hasStoreTag(store, field));
+    const matchesGameStores = !filters.gameStores ||
+        (isGameStore && filters.features.every(field => hasStoreTag(store, field)));
+
+    return matchesCategories && matchesAdditional && matchesGameStores;
 }
 
 // Keep popup and sidebar item markup in separate builders to make store display changes local.
