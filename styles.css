@@ -20,7 +20,7 @@ h2 { margin-top: 0; color: var(--sidebar-accent-color); font-size: 1.5rem; }
    Sidebar layout and control styles.
    ============================================ */
 
-#sidebar { width: var(--sidebar-width); flex: 0 0 var(--sidebar-width); background: var(--sidebar-background-color); color: var(--sidebar-text-color); padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; z-index: 1000; box-shadow: 2px 0 5px var(--sidebar-shadow-color); overflow: hidden; transition: width 220ms ease, flex-basis 220ms ease, padding 220ms ease; }
+#sidebar { width: var(--sidebar-width); flex: 0 0 var(--sidebar-width); background: var(--sidebar-background-color); color: var(--sidebar-text-color); padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; z-index: 1000; box-shadow: 2px 0 5px var(--sidebar-shadow-color); overflow: hidden; transition: width 220ms ease, flex-basis 220ms ease, padding 220ms ease; }
 body.info-view-open #sidebar { width: var(--sidebar-info-width); flex-basis: var(--sidebar-info-width); }
 body.sidebar-collapsed #sidebar { width: 0; }
 .sidebar-main, .info-view { flex: 1; min-height: 0; }
@@ -32,10 +32,11 @@ body.sidebar-collapsed #sidebar { width: 0; }
 .info-view-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .info-view-header h2 { margin: 0; }
 .info-open-button, .info-close-button { flex: 0 0 auto; padding: 9px 12px; border: 1px solid var(--sidebar-border-color); border-radius: 4px; background: var(--sidebar-toggle-background-color); color: var(--sidebar-text-color); font: inherit; cursor: pointer; }
-.info-open-button { display: grid; width: 44px; height: 44px; padding: 9px; place-items: center; }
+.info-open-button { display: grid; width: 44px; height: 44px; padding: 9px; place-items: center; border: 2px solid #ffffff; background: #82bed5; color: #040707; }
 .info-open-button img { display: block; width: 24px; height: 24px; object-fit: contain; }
-.info-open-button:hover, .info-close-button:hover { background: var(--sidebar-toggle-hover-color); border-color: var(--sidebar-accent-color); }
-.info-open-button:focus-visible, .info-close-button:focus-visible { outline: 2px solid var(--sidebar-accent-color); outline-offset: 2px; }
+.info-open-button:hover { background: #6faac1; border-color: #ffffff; }
+.info-close-button:hover { background: var(--sidebar-toggle-hover-color); border-color: var(--sidebar-accent-color); }
+.info-open-button:focus-visible, .info-close-button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 .info-sections { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 20px; overflow-y: auto; }
 .info-section h3 { margin: 0 0 6px; color: var(--sidebar-accent-color); font-size: 1rem; }
 .info-section p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
@@ -67,6 +68,8 @@ body.sidebar-collapsed #sidebar { width: 0; }
 .filter-tile-label { display: block; max-width: 100%; font-size: 0.68rem; line-height: 1.1; overflow-wrap: anywhere; }
 #sidebar.game-stores-active #category-filters,
 #sidebar.game-stores-active .category-divider { display: none; }
+.category-divider,
+.location-divider { margin: 2px 0; }
 .food-filter-group { gap: 8px; }
 .food-filter-group h3 { margin: 0; color: var(--sidebar-accent-color); font-size: 1rem; }
 .filter-grid-features { margin: 4px 0 0 20px; padding-left: 12px; border-left: 1px solid var(--filter-nested-border-color); }
@@ -92,7 +95,7 @@ body.sidebar-collapsed #sidebar { width: 0; }
 	line-height: 1.55;
 }
 .info-section:last-child {
-	margin-top: auto;
+	margin-top: 0;
 	padding-top: 14px;
 	border-top: 1px solid var(--sidebar-border-color);
 	border-bottom: 0;
@@ -103,7 +106,7 @@ body.sidebar-collapsed #sidebar { width: 0; }
 	body.info-view-open #sidebar { width: min(340px, calc(100vw - 64px)); flex-basis: min(340px, calc(100vw - 64px)); }
 }
 
-#store-list { overflow-y: auto; flex-grow: 1; }
+#store-list { overflow-y: auto; flex-grow: 1; padding-top: 2px; }
 .store-list-item { display: grid; grid-template-columns: minmax(0, 1fr) 32px; align-items: start; gap: 8px; padding: 10px; border-bottom: 1px solid var(--sidebar-border-color); font-size: 0.9rem; }
 .store-list-details { min-width: 0; }
 .store-pin-button { display: grid; place-items: center; width: 32px; height: 36px; padding: 0; border: 0; border-radius: 4px; background: var(--transparent-color); cursor: pointer; }

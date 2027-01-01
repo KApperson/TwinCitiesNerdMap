@@ -19,15 +19,25 @@ window.SITE_INFORMATION = {
         },
         {
             title: 'Similar Maps',
-            text: 'Chicago - http://nerdychicago.com/'
+            text: 'Nerdy ',
+            linkText: 'Chicago',
+            linkUrl: 'https://nerdychicago.com/'
         },
         {
             title: 'Suggestions and Additions',
-            text: 'Have a store to add or a correction? Contact kapperson.pfs+nerdmap@gmail.com.'
+            text: 'Have a store to add or a correction? Contact ',
+            linkText: 'kapperson.pfs+nerdmap@gmail.com',
+            linkUrl: 'mailto:kapperson.pfs+nerdmap@gmail.com'
         },
         {
             title: 'Map and Source Credits',
-            text: 'Map data and tiles: © OpenStreetMap contributors - https://www.openstreetmap.org/copyright\nMap interface: Leaflet - https://leafletjs.com/\nCSV parsing: Papa Parse - https://www.papaparse.com/\nFilter icons: SVG Repo - https://www.svgrepo.com/\nFull project attribution list: ATTRIBUTIONS.md'
+            links: [
+                { prefix: 'Map data and tiles: © OpenStreetMap contributors - ', text: 'openstreetmap.org/copyright', url: 'https://www.openstreetmap.org/copyright' },
+                { prefix: 'Map interface: Leaflet - ', text: 'leafletjs.com', url: 'https://leafletjs.com/' },
+                { prefix: 'CSV parsing: Papa Parse - ', text: 'papaparse.com', url: 'https://www.papaparse.com/' },
+                { prefix: 'Filter icons: SVG Repo - ', text: 'svgrepo.com', url: 'https://www.svgrepo.com/' },
+                { prefix: 'Full project attribution list: ', text: 'ATTRIBUTIONS.md', url: 'ATTRIBUTIONS.md' }
+            ]
         }
     ]
 };

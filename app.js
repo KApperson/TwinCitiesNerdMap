@@ -313,19 +313,37 @@ function renderInformation() {
         heading.textContent = section.title;
         article.appendChild(heading);
 
-        if (section.text || section.linkText) {
+        if (section.text || section.linkText || section.links) {
             const text = document.createElement('p');
             text.className = 'info-section-text';
 
             if (section.text) text.append(document.createTextNode(section.text));
             if (section.linkText) {
                 const link = document.createElement('a');
-                link.href = getSafeHttpUrl(section.linkUrl);
+                const isExternal = /^https?:\/\//.test(section.linkUrl);
+                link.href = isExternal ? getSafeHttpUrl(section.linkUrl) : section.linkUrl;
                 link.textContent = section.linkText;
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
+                if (isExternal) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
                 text.appendChild(link);
             }
+
+            section.links?.forEach((item, index) => {
+                if (index > 0) text.append(document.createTextNode('\n'));
+                if (item.prefix) text.append(document.createTextNode(item.prefix));
+
+                const link = document.createElement('a');
+                const isExternal = /^https?:\/\//.test(item.url);
+                link.href = isExternal ? getSafeHttpUrl(item.url) : item.url;
+                link.textContent = item.text;
+                if (isExternal) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
+                text.appendChild(link);
+            });
             article.appendChild(text);
         }
 
